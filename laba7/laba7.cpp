@@ -1,4 +1,4 @@
-﻿/******************************
+/******************************
  * Автор:   Ли Даниил         *
  * Задание: Структуры и файлы *
  * Вариант: 3                 *
@@ -42,6 +42,7 @@ bool parseBook(const string& line, Book& book) {
     return false;
   }
   istringstream parser(fieldList[2] + " " + fieldList[3] + " " + fieldList[4]);
+  
   if (!(parser >> book.publicationYear >> book.quantity >> book.price)) {
     return false;
   }
@@ -76,8 +77,8 @@ string formatBookLine(const Book& book) {
   ostringstream formatter;
 
   formatter << book.authorSurname << ";" << book.title << ";"
-    << book.publicationYear << ";" << book.quantity << ";"
-    << fixed << setprecision(2) << book.price;
+            << book.publicationYear << ";" << book.quantity << ";"
+            << fixed << setprecision(2) << book.price;
   return formatter.str();
 }
 
@@ -93,6 +94,7 @@ int main() {
   cout << "Author surname: ";
   getline(cin, authorSurname);
   vector<Book> bookList;
+  
   if (!readBookList(inputPath, bookList)) {
     return 1;
   }
@@ -124,24 +126,26 @@ int main() {
 
   report << "Author query: " << authorSurname << "\n";
   report << "Selected books (author;title;year;quantity;price):\n";
+
   if (selectionCount == 0) {
     report << "EMPTY\n";
   }
   for (int selectionIndex = 0; selectionIndex < selectionCount; ++selectionIndex) {
     report << selectionIndex + 1 << ". "
-      << formatBookLine(bookList[selectedIndexList[selectionIndex]]) << "\n";
+           << formatBookLine(bookList[selectedIndexList[selectionIndex]]) << "\n";
   }
   report << "Selected book count: " << selectionCount << "\n";
   report << "Total copies: " << totalCopies << "\n";
   report << "Total cost: " << fixed << setprecision(2) << totalCost << "\n";
   report << "Oldest book: ";
+  
   if (oldestBookIndex == -1) {
     report << "NONE\n";
-  }
-  else {
+  } else {
     report << formatBookLine(bookList[oldestBookIndex]) << "\n";
   }
   ofstream output(outputPath);
+
   if (!output) {
     cout << "ERROR output\n";
     return 1;
